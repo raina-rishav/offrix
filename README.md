@@ -15,3 +15,8 @@ The page calls `/api/*` on its own domain; `vercel.json` rewrites that to `https
 so users never see mapp. `?api=` overrides the API base for local testing.
 
 The old Express offerwall (server.js, admin.html) is in git history before this change.
+
+## Coolify / any server
+
+`Dockerfile` + `nginx.conf` serve the page on port 80 and forward `/api/*` to mapp (the same thing `vercel.json`
+does on Vercel). In Coolify: build pack **Dockerfile**, Ports Exposes **80**, domain `https://offrix.meapps.xyz`.
