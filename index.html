@@ -1,1659 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Offrix | Premium Offerwall</title>
-    <meta name="description" content="Offrix is a premium high-paying offerwall platform. Complete offers, surveys and earn rewards.">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-color: #080911;
-            --card-bg: rgba(15, 18, 36, 0.6);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --card-highlight: rgba(255, 255, 255, 0.03);
-            --primary: #6366f1; /* Indigo */
-            --primary-glow: rgba(99, 102, 241, 0.4);
-            --secondary: #a855f7; /* Purple */
-            --secondary-glow: rgba(168, 85, 247, 0.4);
-            --accent: #10b981; /* Emerald Green */
-            --accent-glow: rgba(16, 185, 129, 0.4);
-            --warning: #f59e0b; /* Amber */
-            --warning-glow: rgba(245, 158, 11, 0.4);
-            --danger: #ef4444; /* Red */
-            --danger-glow: rgba(239, 68, 68, 0.4);
-            
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --text-dark: #64748b;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            position: relative;
-            padding-bottom: 90px; /* Space for bottom navigation */
-        }
-
-        /* Ambient animated orbs in background */
-        .ambient-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(140px);
-            opacity: 0.35;
-            mix-blend-mode: screen;
-            animation: float-around 20s infinite alternate ease-in-out;
-        }
-
-        .orb-1 {
-            width: 350px;
-            height: 350px;
-            background: radial-gradient(circle, var(--primary) 0%, transparent 80%);
-            top: -5%;
-            left: -10%;
-        }
-
-        .orb-2 {
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, var(--secondary) 0%, transparent 80%);
-            bottom: 10%;
-            right: -10%;
-            animation-duration: 25s;
-        }
-
-        .orb-3 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, #3b82f6 0%, transparent 80%);
-            top: 30%;
-            left: 50%;
-            transform: translateX(-50%);
-            animation-duration: 22s;
-        }
-
-        @keyframes float-around {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, 40px) scale(1.15); }
-            100% { transform: translate(-20px, -20px) scale(0.9); }
-        }
-
-        /* Header Layout */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(8, 9, 17, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--card-border);
-            padding: 1.2rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.2rem;
-            box-shadow: 0 0 15px var(--primary-glow);
-        }
-
-        .logo-text {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            background: linear-gradient(to right, #fff, var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* User Profile & Points Info */
-        .user-widget {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            padding: 0.4rem 0.8rem 0.4rem 0.5rem;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .user-widget:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateY(-1px);
-        }
-
-        .avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: #fff;
-        }
-
-        .user-details {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .username {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .user-balance {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
-
-        .user-balance i {
-            font-size: 0.8rem;
-            filter: drop-shadow(0 0 5px var(--accent-glow));
-        }
-
-        /* Main Container */
-        .main-container {
-            flex: 1;
-            max-width: 720px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
-
-        /* Tabs Container with transition */
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.4s ease-out forwards;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Featured Banner Card */
-        .featured-card {
-            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-            border: 1px solid var(--secondary-glow);
-            border-radius: 20px;
-            padding: 1.5rem;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 160px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 
-                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .featured-card::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, var(--secondary-glow) 0%, transparent 70%);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .featured-badge {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            width: fit-content;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.8rem;
-            box-shadow: 0 0 10px var(--primary-glow);
-        }
-
-        .featured-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 0.5rem;
-            color: #fff;
-        }
-
-        .featured-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 1.2rem;
-            max-width: 80%;
-        }
-
-        .featured-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 2;
-        }
-
-        .featured-points {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 0.3rem 0.8rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .featured-points i {
-            color: #fbbf24;
-        }
-
-        .btn-featured {
-            background: #fff;
-            color: #000;
-            font-weight: 700;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-featured:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
-        }
-
-        /* Filter Section */
-        .filter-section {
-            margin-bottom: 1.2rem;
-            display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
-            padding-bottom: 5px;
-        }
-
-        .filter-section::-webkit-scrollbar {
-            display: none;
-        }
-
-        .filter-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--card-border);
-            color: var(--text-muted);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.3s ease;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: rgba(99, 102, 241, 0.15);
-            border-color: var(--primary);
-            color: #fff;
-        }
-
-        /* Offers Grid / List */
-        .section-header {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .offers-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        .offer-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 1.25rem 1rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            text-align: center;
-            gap: 0.8rem;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            min-height: 220px;
-        }
-
-        .offer-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-            background: rgba(15, 18, 36, 0.8);
-        }
-
-        .offer-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            flex-shrink: 0;
-        }
-
-        .offer-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .offer-info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.3rem;
-            margin: 0.2rem 0;
-        }
-
-        .offer-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .offer-desc {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .offer-badges {
-            display: flex;
-            gap: 0.4rem;
-            margin-top: 0.2rem;
-        }
-
-        .offer-badge {
-            font-size: 0.65rem;
-            padding: 0.1rem 0.4rem;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-dark);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        .offer-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.4rem;
-        }
-
-        .offer-payout {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--accent);
-            background: rgba(16, 185, 129, 0.1);
-            padding: 0.3rem 0.6rem;
-            border-radius: 10px;
-            border: 1px solid rgba(16, 185, 129, 0.15);
-            white-space: nowrap;
-        }
-
-        /* Status Tab CSS */
-        .status-summary {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 30px;
-            margin-bottom: 15px;
-        }
-
-        .summary-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 1.2rem;
-            text-align: center;
-        }
-
-        .summary-value {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-top: 0.3rem;
-        }
-
-        .summary-value.earnings {
-            color: var(--accent);
-        }
-
-        .summary-value.tasks {
-            color: var(--primary);
-        }
-
-        .summary-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .conversion-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 1rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .conversion-details {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .conversion-name {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .conversion-meta {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-        }
-
-        .status-badge {
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.25rem 0.6rem;
-            border-radius: 50px;
-            text-transform: capitalize;
-        }
-
-        .status-badge.completed {
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            box-shadow: 0 0 8px var(--accent-glow);
-        }
-
-        .status-badge.pending {
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            box-shadow: 0 0 8px var(--warning-glow);
-        }
-
-        .status-badge.rejected {
-            background: rgba(239, 68, 68, 0.15);
-            color: #ef4444;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            box-shadow: 0 0 8px var(--danger-glow);
-        }
-
-        /* Bottom Nav Styling */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 720px;
-            background: rgba(10, 11, 20, 0.85);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border-top: 1px solid var(--card-border);
-            padding: 0.8rem 2rem;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            z-index: 1000;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.3rem;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 0.75rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 0.2rem 1rem;
-        }
-
-        .nav-item i {
-            font-size: 1.3rem;
-            transition: all 0.3s ease;
-        }
-
-        .nav-item.active {
-            color: var(--primary);
-        }
-
-        .nav-item.active i {
-            transform: translateY(-2px);
-            filter: drop-shadow(0 0 8px var(--primary-glow));
-        }
-
-        .nav-item.active::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            width: 12px;
-            height: 3px;
-            border-radius: 50px;
-            background: var(--primary);
-            box-shadow: 0 0 8px var(--primary);
-        }
-
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-            padding: 1.5rem;
-        }
-
-        .modal {
-            background: #0f1224;
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 400px;
-            padding: 1.5rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes modalIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.2rem;
-        }
-
-        .modal-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.1rem;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .form-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .form-input {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 0.6rem 0.8rem;
-            color: #fff;
-            outline: none;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 5px var(--primary-glow);
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .btn-cancel {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            color: var(--text-muted);
-            padding: 0.6rem;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-submit {
-            flex: 2;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border: none;
-            color: #fff;
-            padding: 0.6rem;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 10px var(--primary-glow);
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 3rem 1.5rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .empty-state i {
-            font-size: 2.5rem;
-            opacity: 0.4;
-        }
-
-        /* Toast Notifications */
-        .toast {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(16, 185, 129, 0.9);
-            color: #fff;
-            padding: 0.8rem 1.2rem;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            z-index: 100000;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-            animation: slideIn 0.3s ease forwards;
-        }
-
-        /* Fullscreen details overlay */
-        #offerDetailsModal {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: var(--bg-color) !important;
-            z-index: 10000 !important;
-            overflow-y: auto !important;
-            padding: 2.5rem 1.5rem 180px 1.5rem !important;
-            display: none;
-            justify-content: flex-start !important;
-            align-items: flex-start !important;
-        }
-
-        #offerDetailsModal .modal {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            padding: 0 !important;
-            margin: 30px auto 0 auto !important;
-            max-width: 600px !important;
-            width: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 1.5rem !important;
-            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
-        }
-
-        #offerDetailsModal .modal-actions {
-            position: fixed !important;
-            bottom: 0 !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            width: 100% !important;
-            max-width: 600px !important;
-            background: rgba(10, 11, 20, 0.98) !important;
-            backdrop-filter: blur(20px) !important;
-            -webkit-backdrop-filter: blur(20px) !important;
-            border-top: 1px solid var(--card-border) !important;
-            padding: 1.2rem 1.5rem !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 0.8rem !important;
-            z-index: 10005 !important;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(60px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        @keyframes pulseGlow {
-            0% { transform: scale(1); box-shadow: 0 0 25px var(--primary-glow); }
-            100% { transform: scale(1.05); box-shadow: 0 0 45px var(--secondary-glow); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Offrix | Review task</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f5fb; --card: #fff; --line: #e7e8f2; --text: #14152b; --muted: #6b6f8a; --soft: #9a9db5;
+    --primary: #4f46e5; --primary-2: #7c3aed; --green: #059669; --green-bg: #ecfdf5; --amber: #b45309; --amber-bg: #fffbeb;
+    --red: #dc2626; --red-bg: #fef2f2; --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; }
+  .wrap { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding-bottom: 120px; }
+  .hero { position: relative; height: 150px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); overflow: hidden; }
+  .hero img.banner { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand { position: absolute; top: 14px; left: 16px; display: flex; align-items: center; gap: 6px; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  .brand-dot { width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 13px; }
+  .head { margin: -42px 16px 0; position: relative; background: var(--card); border-radius: var(--radius); padding: 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 10px 30px rgba(20,21,43,.08); }
+  .logo { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; background: #eef; flex-shrink: 0; border: 1px solid var(--line); }
+  .head h1 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .head p { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+  .reward { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+  .card { background: var(--card); border-radius: var(--radius); margin: 14px 16px 0; padding: 16px; border: 1px solid var(--line); }
+  .card h2 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 10px; }
+  .steps li { counter-increment: s; display: flex; gap: 10px; font-size: 14px; color: #34365a; line-height: 1.45; font-weight: 500; }
+  .steps li::before { content: counter(s); flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: #eef0ff; color: var(--primary); font-weight: 800; font-size: 12px; display: grid; place-items: center; }
+  .review { background: #f7f7fd; border: 1.5px dashed #c7c9f3; border-radius: 14px; padding: 14px; font-size: 14.5px; line-height: 1.5; color: #22244a; font-weight: 600; position: relative; }
+  .stars { color: #f59e0b; letter-spacing: 2px; font-size: 16px; margin-bottom: 6px; }
+  .hint { font-size: 12px; color: var(--soft); margin-top: 8px; font-weight: 500; line-height: 1.45; }
+  .terms { font-size: 12px; color: var(--muted); line-height: 1.55; white-space: pre-line; }
+  .btn { width: 100%; border: 0; border-radius: 14px; padding: 15px 16px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .08s, opacity .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn[disabled] { opacity: .55; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: 0 8px 20px rgba(79,70,229,.3); }
+  .btn-light { background: #eef0ff; color: var(--primary); }
+  .btn-green { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(5,150,105,.25); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .bar-inner { max-width: 448px; margin: 0 auto; display: grid; gap: 8px; }
+  .status { display: flex; gap: 12px; align-items: flex-start; border-radius: var(--radius); padding: 16px; margin: 14px 16px 0; font-size: 14px; line-height: 1.45; font-weight: 600; }
+  .status .ic { font-size: 22px; line-height: 1; }
+  .status b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .s-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .s-approved { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+  .s-rejected { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+  .s-closed { background: #f1f2f8; color: var(--muted); border: 1px solid var(--line); }
+  .preview { margin-top: 12px; display: none; }
+  .preview img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #f1f2f8; border: 1px solid var(--line); }
+  .center { min-height: 80dvh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .center h2 { font-size: 18px; font-weight: 800; margin: 10px 0 6px; }
+  .center p { color: var(--muted); font-size: 14px; }
+  .spin { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: r .8s linear infinite; }
+  .spin.dark { border-color: #dcdcf5; border-top-color: var(--primary); width: 34px; height: 34px; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  .toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%) translateY(-120%); background: #14152b; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; transition: transform .25s; z-index: 50; max-width: 92vw; text-align: center; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.err { background: var(--red); }
+  .shot { width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px; margin-top: 10px; background: rgba(0,0,0,.04); }
+</style>
 </head>
 <body>
+<div class="wrap" id="app">
+  <div class="center"><div><div class="spin dark" style="margin:0 auto"></div><p style="margin-top:14px">Loading task…</p></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" hidden>
 
-    <!-- Premium Intro Splash Screen (Fades out after database load) -->
-    <div id="appSplashScreen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #06070d; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; transition: opacity 0.5s ease-in-out;">
-        <div style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 35px var(--primary-glow); font-size: 2.2rem; font-weight: 800; font-family: 'Outfit', sans-serif;">O</div>
-        <div style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">OFFRIX</div>
-        <div style="display: flex; align-items: center; gap: 0.6rem; color: var(--text-muted); font-size: 0.9rem;">
-            <i class="fa-solid fa-spinner fa-spin" style="color: var(--primary);"></i>
-            <span>Loading offerwall...</span>
+<script>
+(function () {
+  // Same-origin /api: vercel.json rewrites it to mapp (mystery-backend-api, app/offrix), so users only see this domain.
+  // Override with ?api= for local testing.
+  const API = (new URLSearchParams(location.search).get('api') || '/api').replace(/\/+$/, '');
+  const WAIT_SECONDS = 30;   // after copying, wait this long before the screenshot can be uploaded
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clean = (v) => { const s = (v || '').trim(); return !s || /^\{.*\}$/.test(s) ? '' : s; };
+
+  // ---- who: the app opens ?c=<campaign>&pub=<publisher>&sub_aff_id=<uid>&aff_sub1=..&aff_sub2=..&googleaid=..
+  const q = new URLSearchParams(location.search);
+  const c = clean(q.get('c'));
+  const pub = clean(q.get('pub')).toLowerCase();
+  const key = `offrix:${c}:${pub}`;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const ctx = {
+    c, pub,
+    uid: clean(q.get('sub_aff_id')) || clean(q.get('uid')) || clean(q.get('user_id')) || saved.uid || '',
+    aff_sub1: clean(q.get('aff_sub1')) || saved.aff_sub1 || '',
+    aff_sub2: clean(q.get('aff_sub2')) || saved.aff_sub2 || '',
+    googleaid: clean(q.get('googleaid')) || clean(q.get('gaid')) || saved.googleaid || '',
+  };
+  const save = (extra) => { saved = { ...saved, ...ctx, ...extra }; try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} };
+  if (ctx.uid) save({});
+
+  let task = null;
+  let file = null;
+  let timer = null;
+
+  function toast(msg, err) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = `toast show${err ? ' err' : ''}`;
+    clearTimeout(t._h);
+    t._h = setTimeout(() => { t.className = 'toast'; }, 3200);
+  }
+
+  function fail(title, text) {
+    $('app').innerHTML = `<div class="center"><div><div style="font-size:42px">😕</div><h2>${esc(title)}</h2><p>${esc(text || '')}</p></div></div>`;
+  }
+
+  async function load() {
+    if (!c || !pub) return fail('Link not complete', 'Open this task again from the app.');
+    if (!ctx.uid) return fail('Open from your app', 'Start this task from the app you use to earn rewards.');
+    try {
+      const qs = new URLSearchParams({ c, pub, uid: ctx.uid });
+      const r = await fetch(`${API}/task?${qs}`);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.status !== 200) return fail('Task not available', j.message || 'Try again later.');
+      task = j.data;
+      document.title = `${task.campaign.name} | Offrix`;
+      render();
+    } catch (e) {
+      fail('No connection', 'Check your internet and open the task again.');
+    }
+  }
+
+  function statusCard() {
+    const s = task.submission;
+    if (s && s.status === 'approved') return `<div class="status s-approved"><div class="ic">✅</div><div><b>Review approved</b>Your reward has been sent to your app. Keep the review posted.</div></div>`;
+    if (s && s.status === 'pending') return `<div class="status s-pending"><div class="ic">⏳</div><div><b>Screenshot in review</b>We will check your review on the Play Store. Your reward is added to your app once it is approved.</div></div>`;
+    if (s && s.status === 'rejected') return `<div class="status s-rejected"><div class="ic">❌</div><div><b>Not approved</b>${esc(s.rejectReason || 'We could not find your review.')}${task.closed ? '' : '<br>Post the review again and upload a new screenshot.'}</div></div>`;
+    if (task.closed) return `<div class="status s-closed"><div class="ic">🔒</div><div><b>Not open right now</b>${esc(task.closed)}</div></div>`;
+    return '';
+  }
+
+  const canSubmit = () => !task.closed && (!task.submission || task.submission.status === 'rejected');
+
+  function render() {
+    const t = task.campaign;
+    const open = canSubmit();
+    $('app').innerHTML = `
+      <div class="hero">${t.banner ? `<img class="banner" src="${esc(t.banner)}" alt="">` : ''}
+        <div class="brand"><span class="brand-dot">★</span>Offrix</div></div>
+      <div class="head">
+        ${t.logo ? `<img class="logo" src="${esc(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : '<div class="logo"></div>'}
+        <div style="min-width:0">
+          <h1>${esc(t.name)}</h1>
+          <p>${esc(t.description || 'Install the app and post a 5-star review')}</p>
+          ${t.rewardLabel ? `<span class="reward">🎁 ${esc(t.rewardLabel)}</span>` : ''}
         </div>
-    </div>
-
-    <!-- Ambient moving background orbs -->
-    <div class="ambient-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-
-
-
-    <!-- Main Container -->
-    <main class="main-container">
-
-        <!-- Coming Soon Screen -->
-        <div id="comingSoonSection" style="display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center; padding: 3rem 1.5rem; gap: 2rem; animation: fadeIn 0.8s ease-in-out;">
-            <div class="coming-soon-icon" style="width: 100px; height: 100px; border-radius: 30px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 40px var(--primary-glow); font-size: 3rem; animation: pulseGlow 2s infinite alternate ease-in-out;">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
-                <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Coming Soon</h1>
-                <p id="comingSoonMessage" style="color: var(--text-muted); font-size: 1.1rem; max-width: 400px; line-height: 1.6; font-weight: 500;">We're preparing something amazing for you. Stay tuned!</p>
-            </div>
-            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border); padding: 1rem 2rem; border-radius: 50px; display: flex; align-items: center; gap: 0.6rem; color: var(--primary); font-weight: 600; font-size: 0.9rem;">
-                <i class="fa-solid fa-circle-notch fa-spin"></i>
-                <span>Launching shortly</span>
-            </div>
-        </div>
-
-        <!-- 1. HOME TAB -->
-        <div id="homeTab" class="tab-content active">
-            <!-- Featured promo offer -->
-            <div class="featured-card" id="featuredOfferCard" style="display:none;">
-                <div>
-                    <div class="featured-badge">Featured Offer</div>
-                    <div class="featured-title" id="featuredTitle">Lords Mobile Battle</div>
-                    <div class="featured-desc" id="featuredDesc">Play Lords Mobile, attack a level 2 monster to redeem reward.</div>
-                </div>
-                <div class="featured-footer">
-                    <div class="featured-points" id="featuredPointsContainer"><span id="featuredPoints">+3,500</span></div>
-                    <button class="btn-featured" id="featuredBtn">Earn Now</button>
-                </div>
-            </div>
-
-
-
-            <!-- Offers listing -->
-            <div class="offers-list" id="offersList">
-                <!-- Dynamic offers populated by JS -->
-                <div class="empty-state">
-                    <i class="fa-solid fa-spinner fa-spin"></i>
-                    <p>Loading offers...</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2. STATUS TAB -->
-        <div id="statusTab" class="tab-content">
-            <!-- Conversions summary -->
-            <div class="status-summary">
-                <div class="summary-card">
-                    <div class="summary-label">Total Earned</div>
-                    <div class="summary-value earnings" id="totalEarnedCoins">0</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-label">Completed Tasks</div>
-                    <div class="summary-value tasks" id="totalCompletedTasks">0</div>
-                </div>
-            </div>
-
-            <div class="section-header">
-                <span>Conversion History</span>
-                <span style="font-size:0.75rem; color:var(--text-muted);" id="lastUpdatedStatus">Updated just now</span>
-            </div>
-
-            <!-- Status history logs list -->
-            <div id="statusHistoryList">
-                <!-- Dynamic status lists populated by JS -->
-                <div class="empty-state">
-                    <i class="fa-solid fa-spinner fa-spin"></i>
-                    <p>Loading status history...</p>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Bottom Navigation Bar -->
-    <nav class="bottom-nav">
-        <button class="nav-item active" id="btnHomeTab" onclick="switchTab('home')">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </button>
-        <button class="nav-item" id="btnStatusTab" onclick="switchTab('status')">
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <span>Status</span>
-        </button>
-    </nav>
-
-
-    <!-- Offer Details Overlay Modal -->
-    <div class="modal-overlay" id="offerDetailsModal" style="position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: var(--bg-color) !important; z-index: 10000 !important; overflow-y: auto !important; padding: 2.5rem 1.5rem 180px 1.5rem !important; display: none; justify-content: flex-start !important; align-items: flex-start !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;">
-        <div class="modal" style="background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 30px auto 0 auto !important; max-width: 600px !important; width: 100% !important; display: flex !important; flex-direction: column !important; gap: 1.5rem !important; animation: none !important; position: relative !important;">
-            <div class="modal-header">
-                <h3 class="modal-title" id="detailsModalTitle">Campaign Details</h3>
-                <button class="close-btn" onclick="closeDetailsModal()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            
-            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-                <div class="offer-icon" id="detailsIcon" style="width: 54px; height: 54px; border-radius: 14px; background: rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; padding:6px; border:1px solid rgba(255,255,255,0.05);">
-                    <img src="" alt="" id="detailsIconImg" style="width:100%; height:100%; object-fit:contain;">
-                </div>
-                <div>
-                    <h4 id="detailsTitle" style="font-size: 1.1rem; font-weight: 700; color: #fff;">Campaign Name</h4>
-                    <span id="detailsPayoutContainer" style="margin-top: 0.3rem; display: inline-block;"></span>
-                </div>
-            </div>
-
-            <div style="margin-bottom: 1.5rem;">
-                <h5 style="font-size: 0.9rem; text-transform: uppercase; color: var(--primary); margin-bottom: 0.6rem; letter-spacing: 0.5px; font-weight: 700;">Instructions</h5>
-                <div id="detailsSteps" style="font-size: 0.98rem; color: var(--text-main); line-height: 1.6; background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--card-border); text-align: left; white-space: pre-line;">
-                    <!-- Steps listed here -->
-                </div>
-            </div>
-
-            <!-- Review Text Copy Section (Matching Revoo) -->
-            <div id="reviewCopySection" style="display: none; margin-bottom: 1.5rem; text-align: left;">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-                    <h5 style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px;">Review Text to Copy</h5>
-                    <button class="btn-edit" id="btnCopyReviewText" onclick="copyReviewText()" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">
-                        <i class="fa-solid fa-copy"></i> Copy
-                    </button>
-                </div>
-                <div id="detailsReviewText" style="font-size: 0.85rem; color: #fff; line-height: 1.5; background: rgba(99, 102, 241, 0.05); border: 2px dashed rgba(99, 102, 241, 0.3); padding: 1rem; border-radius: 12px; margin-bottom: 0.8rem; text-align: center;">
-                    <!-- Review text loaded here -->
-                </div>
-                <div style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2); padding: 0.8rem; border-radius: 12px; font-size: 0.75rem; color: #f59e0b; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span>Copy & paste the exact review text for 99% approval chance!</span>
-                </div>
-            </div>
-
-            <!-- Dynamic Buttons Section (Matching Revoo) -->
-            <div class="modal-actions" style="position: fixed !important; bottom: 0 !important; left: 50% !important; transform: translateX(-50%) !important; width: 100% !important; max-width: 600px !important; background: rgba(10, 11, 20, 0.98) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; border-top: 1px solid var(--card-border) !important; padding: 1.2rem 1.5rem !important; display: flex !important; flex-direction: column !important; gap: 0.8rem !important; z-index: 10005 !important;">
-                <button class="btn-submit" id="btnPrimaryAction" onclick="handlePrimaryAction()" style="width: 100%;">Start Offer</button>
-                
-                <input type="file" id="reviewFileInput" accept="image/*" style="display: none;" onchange="handleReviewFileChange(event)">
-                <button class="btn-submit" id="btnSecondaryAction" onclick="handleSecondaryAction()" style="width: 100%; display: none; background: transparent; border: 2px solid var(--primary); color: var(--primary); box-shadow: none;">
-                    <i class="fa-solid fa-cloud-arrow-up" style="margin-right:6px;"></i> Submit Screenshot
-                </button>
-                
-                <button class="btn-cancel" onclick="closeDetailsModal()" style="width: 100%;">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Client-side Javascript logic -->
-    <script>
-        // Get user_id and app_id from query params
-        const urlParams = new URLSearchParams(window.location.search);
-        let currentUserId = urlParams.get('uid') || urlParams.get('user_id') || 'test_user';
-        let currentAppId = urlParams.get('appid') || urlParams.get('app_id') || '4';
-        const isLocked = urlParams.get('lock') === '1';
-        
-        let allOffers = [];
-        let activeFilter = 'all';
-        let appSettings = {
-            app_name: 'Offrix',
-            conversion_rate: 100,
-            coin_icon_url: 'https://img.icons8.com/color/48/gold-ingress-decal.png',
-            primary_color: '#6366f1'
-        };
-
-        // Helper: Convert Hex color to RGBA
-        function hexToRgba(hex, alpha) {
-            hex = hex.replace('#', '');
-            if (hex.length === 3) {
-                hex = hex.split('').map(char => char + char).join('');
-            }
-            const r = parseInt(hex.substring(0, 2), 16);
-            const g = parseInt(hex.substring(2, 4), 16);
-            const b = parseInt(hex.substring(4, 6), 16);
-            if (isNaN(r) || isNaN(g) || isNaN(b)) return null;
-            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-        }
-
-        // Helper: Shift Hex color hue in HSL space
-        function shiftColorHue(hex, degree) {
-            hex = hex.replace('#', '');
-            if (hex.length === 3) {
-                hex = hex.split('').map(char => char + char).join('');
-            }
-            let r = parseInt(hex.substring(0, 2), 16) / 255;
-            let g = parseInt(hex.substring(2, 4), 16) / 255;
-            let b = parseInt(hex.substring(4, 6), 16) / 255;
-
-            let max = Math.max(r, g, b), min = Math.min(r, g, b);
-            let h, s, l = (max + min) / 2;
-
-            if (max === min) {
-                h = s = 0;
-            } else {
-                let d = max - min;
-                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-                switch (max) {
-                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                    case g: h = (b - r) / d + 2; break;
-                    case b: h = (r - g) / d + 4; break;
-                }
-                h /= 6;
-            }
-
-            h = (h * 360 + degree) % 360;
-            if (h < 0) h += 360;
-            h /= 360;
-
-            function hue2rgb(p, q, t) {
-                if (t < 0) t += 1;
-                if (t > 1) t -= 1;
-                if (t < 1/6) return p + (q - p) * 6 * t;
-                if (t < 1/2) return q;
-                if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
-                return p;
-            }
-
-            let rOut, gOut, bOut;
-            if (s === 0) {
-                rOut = gOut = bOut = l;
-            } else {
-                let q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-                let p = 2 * l - q;
-                rOut = hue2rgb(p, q, h + 1/3);
-                gOut = hue2rgb(p, q, h);
-                bOut = hue2rgb(p, q, h - 1/3);
-            }
-
-            const toHex = val => {
-                const hexVal = Math.round(val * 255).toString(16);
-                return hexVal.length === 1 ? '0' + hexVal : hexVal;
-            };
-
-            return `#${toHex(rOut)}${toHex(gOut)}${toHex(bOut)}`;
-        }
-
-        // Helper: Generate a very dark matching background color
-        function getDarkBgColor(hex) {
-            hex = hex.replace('#', '');
-            if (hex.length === 3) {
-                hex = hex.split('').map(char => char + char).join('');
-            }
-            let r = parseInt(hex.substring(0, 2), 16) / 255;
-            let g = parseInt(hex.substring(2, 4), 16) / 255;
-            let b = parseInt(hex.substring(4, 6), 16) / 255;
-
-            let max = Math.max(r, g, b), min = Math.min(r, g, b);
-            let h;
-
-            if (max === min) {
-                h = 0;
-            } else {
-                let d = max - min;
-                switch (max) {
-                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                    case g: h = (b - r) / d + 2; break;
-                    case b: h = (r - g) / d + 4; break;
-                }
-                h /= 6;
-            }
-
-            const s = 0.12; // 12% saturation
-            const l = 0.05; // 5% lightness
-
-            function hue2rgb(p, q, t) {
-                if (t < 0) t += 1;
-                if (t > 1) t -= 1;
-                if (t < 1/6) return p + (q - p) * 6 * t;
-                if (t < 1/2) return q;
-                if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
-                return p;
-            }
-
-            let q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-            let p = 2 * l - q;
-            let rOut = hue2rgb(p, q, h + 1/3);
-            let gOut = hue2rgb(p, q, h);
-            let bOut = hue2rgb(p, q, h - 1/3);
-
-            const toHex = val => {
-                const hexVal = Math.round(val * 255).toString(16);
-                return hexVal.length === 1 ? '0' + hexVal : hexVal;
-            };
-
-            return `#${toHex(rOut)}${toHex(gOut)}${toHex(bOut)}`;
-        }
-
-        // Apply theme color settings dynamically to :root
-        function applyDynamicTheme(primaryHex) {
-            if (!primaryHex) return;
-            const root = document.documentElement;
-            root.style.setProperty('--primary', primaryHex);
-            
-            const primaryGlow = hexToRgba(primaryHex, 0.4);
-            if (primaryGlow) root.style.setProperty('--primary-glow', primaryGlow);
-            
-            const secondaryHex = shiftColorHue(primaryHex, 40);
-            if (secondaryHex) {
-                root.style.setProperty('--secondary', secondaryHex);
-                const secondaryGlow = hexToRgba(secondaryHex, 0.4);
-                if (secondaryGlow) root.style.setProperty('--secondary-glow', secondaryGlow);
-            }
-
-            const darkBg = getDarkBgColor(primaryHex);
-            if (darkBg) root.style.setProperty('--bg-color', darkBg);
-        }
-
-        // Fetch App Configuration
-        async function fetchAppConfig() {
-            try {
-                const response = await fetch(`/api/app?app_id=${currentAppId}`);
-                const data = await response.json();
-                if (data.success && data.app) {
-                    appSettings = data.app;
-                    document.title = `${appSettings.app_name} | Powered by Offrix`;
-                    if (appSettings.primary_color) {
-                        applyDynamicTheme(appSettings.primary_color);
-                    }
-                }
-            } catch (err) {
-                console.error("Error loading app config", err);
-            }
-        }
-
-        // Switch bottom navigation tabs
-        function switchTab(tabName) {
-            // Update active state of buttons
-            document.getElementById('btnHomeTab').classList.remove('active');
-            document.getElementById('btnStatusTab').classList.remove('active');
-            
-            // Update active tab contents
-            document.getElementById('homeTab').classList.remove('active');
-            document.getElementById('statusTab').classList.remove('active');
-
-            if (tabName === 'home') {
-                document.getElementById('btnHomeTab').classList.add('active');
-                document.getElementById('homeTab').classList.add('active');
-                loadOffers();
-            } else if (tabName === 'status') {
-                document.getElementById('btnStatusTab').classList.add('active');
-                document.getElementById('statusTab').classList.add('active');
-                loadStatusHistory();
-            }
-        }
-
-        // Fetch user information
-        async function fetchUserInfo() {
-            try {
-                const response = await fetch(`/api/user?user_id=${currentUserId}`);
-                const data = await response.json();
-                if (data.success) {
-                    const balanceEl = document.getElementById('userBalanceVal');
-                    if (balanceEl) balanceEl.innerText = Number(data.user.balance).toLocaleString();
-                    document.getElementById('totalEarnedCoins').innerText = Number(data.user.total_earned).toLocaleString();
-                }
-            } catch (err) {
-                console.error("Error loading user info", err);
-            }
-        }
-
-        // Fetch and display active offers
-        async function loadOffers() {
-            try {
-                if (isLocked) {
-                    allOffers = [];
-                    renderOffers();
-                    return;
-                }
-                const response = await fetch(`/api/offers?app_id=${currentAppId}`);
-                const data = await response.json();
-                
-                if (data.success && data.offers) {
-                    allOffers = data.offers;
-                    renderOffers();
-                } else {
-                    document.getElementById('offersList').innerHTML = `
-                        <div class="empty-state">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            <p>No active offers found</p>
-                        </div>`;
-                }
-            } catch (err) {
-                console.error("Error loading offers", err);
-                document.getElementById('offersList').innerHTML = `
-                    <div class="empty-state">
-                        <i class="fa-solid fa-circle-exclamation" style="color:var(--danger)"></i>
-                        <p>Error loading offers from database</p>
-                    </div>`;
-            }
-        }
-
-        // Render offers dynamically based on filters
-        function renderOffers() {
-            const container = document.getElementById('offersList');
-            const filtered = activeFilter === 'all' 
-                ? allOffers 
-                : allOffers.filter(o => o.provider.toLowerCase() === activeFilter.toLowerCase());
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fa-solid fa-folder-open"></i>
-                        <p>No offers available in this category</p>
-                    </div>`;
-                return;
-            }
-
-            // Setup featured offer (use the highest paying offer)
-            if (allOffers.length > 0 && activeFilter === 'all') {
-                const highest = allOffers[0];
-                document.getElementById('featuredOfferCard').style.display = 'flex';
-                document.getElementById('featuredTitle').innerText = highest.title;
-                document.getElementById('featuredDesc').innerText = highest.description;
-                
-                const coinIconHtml = appSettings.coin_icon_url 
-                    ? `<img src="${appSettings.coin_icon_url}" style="width:16px; height:16px; object-fit:contain; vertical-align:middle; margin-right:4px;">` 
-                    : `<i class="fa-solid fa-coins"></i>`;
-                
-                document.getElementById('featuredPointsContainer').innerHTML = `${coinIconHtml} <span id="featuredPoints">+${Number(highest.points).toLocaleString()}</span>`;
-                document.getElementById('featuredBtn').onclick = () => openDetailsModal(highest.id);
-            } else {
-                document.getElementById('featuredOfferCard').style.display = 'none';
-            }
-
-            container.innerHTML = '';
-            filtered.forEach(offer => {
-                const card = document.createElement('div');
-                card.className = 'offer-card';
-                card.onclick = () => openDetailsModal(offer.id);
-                
-                const coinIconHtml = appSettings.coin_icon_url 
-                    ? `<img src="${appSettings.coin_icon_url}" style="width:14px; height:14px; object-fit:contain; vertical-align:middle; margin-right:4px;">` 
-                    : `<i class="fa-solid fa-coins" style="margin-right:4px;"></i>`;
-
-                card.innerHTML = `
-                    <div class="offer-icon">
-                        <img src="${offer.image_url || 'https://img.icons8.com/color/120/coins.png'}" alt="${offer.title}">
-                    </div>
-                    <div class="offer-info">
-                        <span class="offer-title">${offer.title}</span>
-                        <span class="offer-desc">${offer.description}</span>
-                    </div>
-                    <span class="offer-payout">${coinIconHtml}+${Number(offer.points).toLocaleString()}</span>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // Handle category filtering
-        function filterOffers(provider) {
-            activeFilter = provider;
-            
-            // Highlight filter button
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.innerText === provider || (provider === 'all' && btn.innerText === 'All Offers')) {
-                    btn.classList.add('active');
-                }
-            });
-
-            renderOffers();
-        }
-
-        // Fetch and display user conversions (Status tab)
-        async function loadStatusHistory() {
-            try {
-                const response = await fetch(`/api/status?user_id=${currentUserId}`);
-                const data = await response.json();
-                
-                if (data.success && data.status) {
-                    const list = document.getElementById('statusHistoryList');
-                    const history = data.status;
-
-                    // Update total completed counter
-                    const completedTasks = history.filter(c => c.status === 'completed').length;
-                    document.getElementById('totalCompletedTasks').innerText = completedTasks;
-
-                    if (history.length === 0) {
-                        list.innerHTML = `
-                            <div class="empty-state">
-                                <i class="fa-solid fa-hourglass-empty"></i>
-                                <p>No completed or pending tasks yet</p>
-                            </div>`;
-                        return;
-                    }
-
-                    list.innerHTML = '';
-                    history.forEach(item => {
-                        const formattedDate = new Date(item.created_at).toLocaleDateString(undefined, {
-                            month: 'short',
-                            day: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        });
-
-                        const card = document.createElement('div');
-                        card.className = 'conversion-card';
-                        
-                        card.innerHTML = `
-                            <div class="conversion-details">
-                                <span class="conversion-name">${item.offer_name}</span>
-                                <span class="conversion-meta">${formattedDate} • TxID: ${item.transaction_id.slice(-8)}</span>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.8rem;">
-                                <span style="font-weight: 700; color: ${item.status === 'completed' ? 'var(--accent)' : 'var(--text-muted)'}">
-                                    +${Number(item.points).toLocaleString()}
-                                </span>
-                                <span class="status-badge ${item.status}">
-                                    ${item.status}
-                                </span>
-                            </div>
-                        `;
-                        list.appendChild(card);
-                    });
-
-                    document.getElementById('lastUpdatedStatus').innerText = 'Updated just now';
-                }
-            } catch (err) {
-                console.error("Error loading conversion status history", err);
-                document.getElementById('statusHistoryList').innerHTML = `
-                    <div class="empty-state">
-                        <i class="fa-solid fa-circle-exclamation" style="color:var(--danger)"></i>
-                        <p>Error loading history from database</p>
-                    </div>`;
-            }
-        }
-
-        let activeOffer = null; // Track current active offer in modal
-        let reviewCountdownInterval = null;
-        let reviewCountdownSeconds = 0;
-
-        function openDetailsModal(offerId) {
-            const offer = allOffers.find(o => o.id === offerId);
-            if (!offer) return;
-            activeOffer = offer;
-
-            document.getElementById('detailsTitle').innerText = offer.title;
-            document.getElementById('detailsIconImg').src = offer.image_url || 'https://img.icons8.com/color/120/coins.png';
-            
-            const coinIconHtml = appSettings.coin_icon_url 
-                ? `<img src="${appSettings.coin_icon_url}" style="width:14px; height:14px; object-fit:contain; vertical-align:middle; margin-right:4px;">` 
-                : `<i class="fa-solid fa-coins" style="margin-right:4px;"></i>`;
-            document.getElementById('detailsPayoutContainer').innerHTML = `<span class="offer-payout">${coinIconHtml}+${Number(offer.points).toLocaleString()}</span>`;
-            
-            // Format steps
-            const defaultSteps = "Step 1: Click Start Offer to redirect.\nStep 2: Complete the campaign requirements.\nStep 3: Receive your coins automatically.";
-            document.getElementById('detailsSteps').innerText = offer.steps || defaultSteps;
-
-            const primaryBtn = document.getElementById('btnPrimaryAction');
-            const secondaryBtn = document.getElementById('btnSecondaryAction');
-            
-            // Reset state
-            if (reviewCountdownInterval) {
-                clearInterval(reviewCountdownInterval);
-                reviewCountdownInterval = null;
-            }
-            document.getElementById('reviewFileInput').value = '';
-
-            const reviewCopySection = document.getElementById('reviewCopySection');
-            if (offer.campaign_type === 'review') {
-                reviewCopySection.style.display = 'block';
-                const defaultReview = "I enjoy using this app for its rent payment service features. Everything is responsive and efficient. I found a great apartment and made secure payments effortlessly. Highly satisfied with the overall experience.";
-                document.getElementById('detailsReviewText').innerText = offer.review_text || defaultReview;
-                
-                primaryBtn.innerText = 'Copy & Go to Play Store';
-                secondaryBtn.style.display = 'block';
-                secondaryBtn.disabled = true;
-                secondaryBtn.style.opacity = '0.5';
-                secondaryBtn.style.cursor = 'not-allowed';
-                secondaryBtn.innerHTML = `<i class="fa-solid fa-clock" style="margin-right:6px;"></i> Wait 0:30 to Submit`;
-            } else {
-                reviewCopySection.style.display = 'none';
-                primaryBtn.innerText = 'Start Offer';
-                secondaryBtn.style.display = 'none';
-            }
-
-            document.getElementById('offerDetailsModal').style.display = 'flex';
-        }
-
-        function closeDetailsModal() {
-            document.getElementById('offerDetailsModal').style.display = 'none';
-            activeOffer = null;
-            if (reviewCountdownInterval) {
-                clearInterval(reviewCountdownInterval);
-                reviewCountdownInterval = null;
-            }
-        }
-
-        function handlePrimaryAction() {
-            if (!activeOffer) return;
-
-            let targetUrl = activeOffer.offer_url;
-            const appNameParam = (appSettings.app_name || 'offrix').toLowerCase().replace(/\s+/g, '');
-            const userIdParam = currentUserId;
-
-            // 1. If geemee type, handle GAID / did= first
-            if (activeOffer.campaign_type === 'geemee') {
-                const gaid = urlParams.get('gaid') || '';
-                if (targetUrl.includes('did=')) {
-                    targetUrl = targetUrl + encodeURIComponent(gaid);
-                } else {
-                    const separator = targetUrl.includes('?') ? '&' : '?';
-                    targetUrl = gaid ? `${targetUrl}${separator}gaid=${encodeURIComponent(gaid)}` : targetUrl;
-                }
-            }
-
-            // 2. Append pid and ref_id parameters depending on URL type (Play Store vs others)
-            if (targetUrl.includes('play.google.com/store/apps/details')) {
-                try {
-                    const parsedUrl = new URL(targetUrl);
-                    const pkgId = parsedUrl.searchParams.get('id');
-                    if (pkgId) {
-                        const referrerString = `pid=${encodeURIComponent(appNameParam)}&ref_id=${encodeURIComponent(userIdParam)}`;
-                        targetUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(pkgId)}&referrer=${encodeURIComponent(referrerString)}`;
-                    }
-                } catch (e) {
-                    console.error("Failed to parse Play Store URL:", e);
-                }
-            } else {
-                const separator = targetUrl.includes('?') ? '&' : '?';
-                targetUrl = `${targetUrl}${separator}pid=${encodeURIComponent(appNameParam)}&ref_id=${encodeURIComponent(userIdParam)}`;
-            }
-
-            // 3. Handle copy behavior for review campaigns
-            if (activeOffer.campaign_type === 'review') {
-                const reviewText = activeOffer.review_text || "I enjoy using this app for its rent payment service features. Everything is responsive and efficient. I found a great apartment and made secure payments effortlessly. Highly satisfied with the overall experience.";
-                navigator.clipboard.writeText(reviewText).catch(e => console.error("Auto copy failed", e));
-                showToast("Review text copied!");
-                startReviewTimer();
-            }
-
-            window.open(targetUrl, '_blank');
-        }
-
-        function copyReviewText() {
-            if (!activeOffer) return;
-            const reviewText = activeOffer.review_text || "I enjoy using this app for its rent payment service features. Everything is responsive and efficient. I found a great apartment and made secure payments effortlessly. Highly satisfied with the overall experience.";
-            
-            navigator.clipboard.writeText(reviewText).then(() => {
-                const btn = document.getElementById('btnCopyReviewText');
-                btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
-                btn.style.borderColor = 'var(--accent)';
-                btn.style.color = 'var(--accent)';
-                
-                setTimeout(() => {
-                    btn.innerHTML = `<i class="fa-solid fa-copy"></i> Copy`;
-                    btn.style.borderColor = '';
-                    btn.style.color = '';
-                }, 2000);
-            }).catch(err => {
-                console.error("Clipboard copy failed:", err);
-            });
-        }
-
-        function startReviewTimer() {
-            if (reviewCountdownInterval) clearInterval(reviewCountdownInterval);
-            reviewCountdownSeconds = 30;
-            
-            const submitBtn = document.getElementById('btnSecondaryAction');
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = '0.5';
-            submitBtn.style.cursor = 'not-allowed';
-            submitBtn.innerHTML = `<i class="fa-solid fa-clock" style="margin-right:6px;"></i> Wait 0:30 to Submit`;
-
-            reviewCountdownInterval = setInterval(() => {
-                reviewCountdownSeconds--;
-                if (reviewCountdownSeconds <= 0) {
-                    clearInterval(reviewCountdownInterval);
-                    submitBtn.disabled = false;
-                    submitBtn.style.opacity = '1';
-                    submitBtn.style.cursor = 'pointer';
-                    submitBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="margin-right:6px;"></i> Submit Screenshot`;
-                } else {
-                    const formatted = reviewCountdownSeconds < 10 ? `0:0${reviewCountdownSeconds}` : `0:${reviewCountdownSeconds}`;
-                    submitBtn.innerHTML = `<i class="fa-solid fa-clock" style="margin-right:6px;"></i> Wait ${formatted} to Submit`;
-                }
-            }, 1000);
-        }
-
-        function handleSecondaryAction() {
-            // Trigger hidden file chooser input
-            document.getElementById('reviewFileInput').click();
-        }
-
-        async function handleReviewFileChange(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            // Validate file is image
-            if (!file.type.startsWith('image/')) {
-                alert('Please select an image screenshot file!');
-                return;
-            }
-
-            const submitBtn = document.getElementById('btnSecondaryAction');
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = '0.7';
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="margin-right:6px;"></i> Uploading...`;
-
-            // Prepare multipart form data
-            const formData = new FormData();
-            formData.append('user_id', currentUserId);
-            formData.append('offer_id', activeOffer.id);
-            formData.append('app_id', currentAppId);
-            formData.append('screenshot', file);
-
-            try {
-                const response = await fetch('/api/review-submit', {
-                    method: 'POST',
-                    body: formData
-                });
-                const data = await response.json();
-                if (response.ok && data.success) {
-                    showToast('Review screenshot submitted successfully!');
-                    closeDetailsModal();
-                    loadStatusHistory(); // Refresh status logs
-                } else {
-                    alert(data.message || 'Submission failed');
-                    submitBtn.disabled = false;
-                    submitBtn.style.opacity = '1';
-                    submitBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="margin-right:6px;"></i> Submit Screenshot`;
-                }
-            } catch (err) {
-                console.error("Submission error:", err);
-                alert('Server connection error during upload');
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-                submitBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="margin-right:6px;"></i> Submit Screenshot`;
-            }
-        }
-
-
-        // Toast message utility
-        function showToast(message) {
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
-            document.body.appendChild(toast);
-            
-            setTimeout(() => {
-                toast.style.animation = 'slideIn 0.3s ease reverse forwards';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // Auto-run on start
-        window.addEventListener('DOMContentLoaded', async () => {
-            try {
-                if (isLocked) {
-                    // Hide tabs and bottom navigation
-                    const homeTab = document.getElementById('homeTab');
-                    if (homeTab) homeTab.style.display = 'none';
-                    const statusTab = document.getElementById('statusTab');
-                    if (statusTab) statusTab.style.display = 'none';
-                    const bottomNav = document.querySelector('.bottom-nav');
-                    if (bottomNav) bottomNav.style.display = 'none';
-                    
-                    // Show coming soon section
-                    const comingSoon = document.getElementById('comingSoonSection');
-                    if (comingSoon) comingSoon.style.display = 'flex';
-                    
-                    // Fetch App config and User Info in parallel, but skip offers
-                    await Promise.all([
-                        fetchAppConfig(),
-                        fetchUserInfo()
-                    ]);
-                } else {
-                    // Fetch App config, User Info, and Offers in parallel
-                    await Promise.all([
-                        fetchAppConfig(),
-                        fetchUserInfo(),
-                        loadOffers()
-                    ]);
-                }
-            } catch (err) {
-                console.error("Initialization failed", err);
-            } finally {
-                // Fade out splash screen once loaded
-                const splash = document.getElementById('appSplashScreen');
-                if (splash) {
-                    splash.style.opacity = '0';
-                    setTimeout(() => splash.remove(), 500);
-                }
-            }
-        });
-    </script>
+      </div>
+      ${statusCard()}
+      ${open ? `
+      <div class="card">
+        <h2>Your review</h2>
+        <div class="review"><div class="stars">★★★★★</div>${esc(t.reviewText || 'Write an honest 5-star review.')}</div>
+        <p class="hint">Give 5 stars and paste this exact text. Do not change it.</p>
+      </div>` : ''}
+      <div class="card">
+        <h2>How to complete</h2>
+        <ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      </div>
+      ${open ? `
+      <div class="card">
+        <h2>Upload screenshot</h2>
+        <p class="terms">Open your review on the Play Store and take a screenshot that shows the review text and your name.</p>
+        <div class="preview" id="preview"><img id="preview-img" alt=""></div>
+      </div>` : ''}
+      ${task.submission && task.submission.screenshotUrl && !open ? `
+      <div class="card"><h2>Your screenshot</h2><img class="shot" src="${esc(task.submission.screenshotUrl)}" alt=""></div>` : ''}
+      ${t.terms ? `<div class="card"><h2>Terms</h2><p class="terms">${esc(t.terms)}</p></div>` : ''}
+      ${open ? `<div class="bar"><div class="bar-inner" id="actions"></div></div>` : ''}`;
+    if (open) renderActions();
+  }
+
+  function waitLeft() {
+    if (!saved.copiedAt) return null;
+    return Math.max(0, WAIT_SECONDS - Math.floor((Date.now() - saved.copiedAt) / 1000));
+  }
+
+  function renderActions() {
+    const el = $('actions');
+    if (!el) return;
+    clearInterval(timer);
+    const left = waitLeft();
+    if (left === null) {
+      el.innerHTML = `<button class="btn btn-primary" id="go">📋 Copy review & open Play Store</button>`;
+      $('go').onclick = copyAndOpen;
+      return;
+    }
+    if (file) {
+      el.innerHTML = `<button class="btn btn-green" id="send">Submit screenshot</button>
+        <button class="btn btn-light" id="pick">Choose another screenshot</button>`;
+      $('send').onclick = submit;
+      $('pick').onclick = () => $('file').click();
+      return;
+    }
+    el.innerHTML = `<button class="btn btn-primary" id="pick" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Upload screenshot in ${left}s` : '📷 Upload screenshot'}</button>
+      <button class="btn btn-light" id="go">Copy review & open Play Store again</button>`;
+    $('pick').onclick = () => $('file').click();
+    $('go').onclick = copyAndOpen;
+    if (left > 0) timer = setInterval(() => { if (!waitLeft()) renderActions(); else { const b = $('pick'); if (b) b.textContent = `Upload screenshot in ${waitLeft()}s`; } }, 1000);
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  async function copyAndOpen() {
+    const t = task.campaign;
+    const ok = t.reviewText ? await copy(t.reviewText) : true;
+    toast(ok ? 'Review copied. Paste it on the Play Store.' : 'Copy the review text above, then post it.', !ok);
+    if (!saved.copiedAt) save({ copiedAt: Date.now() });
+    renderActions();
+    if (t.playUrl) setTimeout(() => { window.location.href = t.playUrl; }, 600);
+  }
+
+  // Shrink big screenshots so the upload is fast and under the 2 MB limit, keeping text readable.
+  function compress(f) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(f);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const max = 1800;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * scale);
+        cv.height = Math.round(img.height * scale);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        let quality = 0.9;
+        let data = cv.toDataURL('image/jpeg', quality);
+        while (data.length * 0.75 > 1.8 * 1024 * 1024 && quality > 0.4) { quality -= 0.15; data = cv.toDataURL('image/jpeg', quality); }
+        resolve(data);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file is not an image.')); };
+      img.src = url;
+    });
+  }
+
+  $('file').onchange = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) return toast('Choose an image (screenshot).', true);
+    try {
+      file = await compress(f);
+      $('preview').style.display = 'block';
+      $('preview-img').src = file;
+      renderActions();
+    } catch (err) { toast(err.message, true); }
+  };
+
+  async function submit() {
+    const btn = $('send');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Checking your review…';
+    try {
+      const r = await fetch(`${API}/submit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...ctx, dataUrl: file }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.status !== 200) throw new Error(j.message || 'Upload failed. Try again.');
+      file = null;
+      task.submission = j.data.submission;
+      toast(j.data.autoApproved ? 'Approved! Your reward is on its way.' : 'Screenshot submitted for review.');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      toast(err.message, true);
+      btn.disabled = false;
+      btn.textContent = 'Submit screenshot';
+    }
+  }
+
+  // Coming back from the Play Store: refresh the countdown.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && task && canSubmit()) renderActions(); });
+
+  load();
+})();
+</script>
 </body>
 </html>
