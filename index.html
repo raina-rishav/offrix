@@ -3,66 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#FFFFFF">
 <title>Offrix | Review task</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* PiggyReward app theme (res/values/colors.xml, drawable/bg_pg_*) */
   :root {
-    --bg: #f4f5fb; --card: #fff; --line: #e7e8f2; --text: #14152b; --muted: #6b6f8a; --soft: #9a9db5;
-    --primary: #4f46e5; --primary-2: #7c3aed; --green: #059669; --green-bg: #ecfdf5; --amber: #b45309; --amber-bg: #fffbeb;
-    --red: #dc2626; --red-bg: #fef2f2; --radius: 18px;
+    --bg: #F5F6F8; --card: #FFFFFF; --line: #E7EAF0; --ink: #0B1220; --muted: #5B6478; --muted2: #6B7385;
+    --blue: #2F6BFF; --blue-deep: #1C4FD8; --blue-tint: #E8F0FF; --black: #0B0F14;
+    --chip: #FFF6DE; --chip-text: #8A5A00;
+    --green: #12A150; --green-bg: #E9F8EF; --amber: #B26A00; --amber-bg: #FFF6DE; --red: #D93025; --red-bg: #FDECEA;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; }
-  .wrap { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding-bottom: 120px; }
-  .hero { position: relative; height: 150px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); overflow: hidden; }
-  .hero img.banner { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .brand { position: absolute; top: 14px; left: 16px; display: flex; align-items: center; gap: 6px; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
-  .brand-dot { width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 13px; }
-  .head { margin: -42px 16px 0; position: relative; background: var(--card); border-radius: var(--radius); padding: 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 10px 30px rgba(20,21,43,.08); }
-  .logo { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; background: #eef; flex-shrink: 0; border: 1px solid var(--line); }
-  .head h1 { font-size: 18px; font-weight: 800; line-height: 1.25; }
-  .head p { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 500; }
-  .reward { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
-  .card { background: var(--card); border-radius: var(--radius); margin: 14px 16px 0; padding: 16px; border: 1px solid var(--line); }
-  .card h2 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
-  .steps { list-style: none; counter-reset: s; display: grid; gap: 10px; }
-  .steps li { counter-increment: s; display: flex; gap: 10px; font-size: 14px; color: #34365a; line-height: 1.45; font-weight: 500; }
-  .steps li::before { content: counter(s); flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: #eef0ff; color: var(--primary); font-weight: 800; font-size: 12px; display: grid; place-items: center; }
-  .review { background: #f7f7fd; border: 1.5px dashed #c7c9f3; border-radius: 14px; padding: 14px; font-size: 14.5px; line-height: 1.5; color: #22244a; font-weight: 600; position: relative; }
-  .stars { color: #f59e0b; letter-spacing: 2px; font-size: 16px; margin-bottom: 6px; }
-  .hint { font-size: 12px; color: var(--soft); margin-top: 8px; font-weight: 500; line-height: 1.45; }
-  .terms { font-size: 12px; color: var(--muted); line-height: 1.55; white-space: pre-line; }
-  .btn { width: 100%; border: 0; border-radius: 14px; padding: 15px 16px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .08s, opacity .15s; }
+  body { font-family: 'Poppins', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100dvh; }
+  .wrap { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: 0 0 128px; }
+
+  .top { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+         height: 56px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+
+  .hero { margin: 16px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; top: -70px; right: -50px; width: 220px; height: 220px; border-radius: 50%;
+                 background: radial-gradient(circle, #E3ECFF 0%, rgba(227,236,255,.5) 50%, rgba(227,236,255,0) 70%); pointer-events: none; }
+  .hero-row { display: flex; gap: 14px; align-items: center; position: relative; z-index: 1; }
+  .logo { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: var(--blue-tint); flex-shrink: 0; border: 1px solid var(--line); }
+  .hero h1 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .hero p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: var(--chip); color: var(--chip-text);
+          font-weight: 700; font-size: 14px; padding: 5px 12px 5px 6px; border-radius: 12px; }
+  .chip svg { width: 22px; height: 22px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; margin: 12px 16px 0; padding: 16px; }
+  .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .ic { width: 28px; height: 28px; border-radius: 9px; background: var(--blue-tint); color: var(--blue); display: grid; place-items: center; font-size: 14px; }
+
+  .review { background: #F7F9FF; border: 1.5px dashed #BFD2FF; border-radius: 14px; padding: 14px; font-size: 14.5px; line-height: 1.55; font-weight: 500; }
+  .stars { color: #F5A100; letter-spacing: 3px; font-size: 17px; margin-bottom: 6px; }
+  .hint { font-size: 12px; color: var(--muted2); margin-top: 8px; line-height: 1.5; }
+
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; padding: 10px 0; font-size: 14px; color: var(--ink); line-height: 1.5; border-top: 1px solid #EEF1F6; }
+  .steps li:first-child { border-top: 0; padding-top: 2px; }
+  .steps li::before { content: counter(s); flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line);
+                      background: #fff; color: var(--blue); font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .terms { font-size: 12.5px; color: var(--muted); line-height: 1.6; white-space: pre-line; }
+
+  .btn { width: 100%; border: 0; border-radius: 16px; padding: 16px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+         display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .08s, opacity .15s; }
   .btn:active { transform: scale(.98); }
-  .btn[disabled] { opacity: .55; cursor: not-allowed; }
-  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: 0 8px 20px rgba(79,70,229,.3); }
-  .btn-light { background: #eef0ff; color: var(--primary); }
-  .btn-green { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(5,150,105,.25); }
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .btn[disabled] { opacity: 1; background: #E7EAF0 !important; color: #8A93A6 !important; cursor: not-allowed; }
+  .btn-primary { background: var(--black); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-light { background: var(--blue-tint); color: var(--blue-deep); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); z-index: 6; }
   .bar-inner { max-width: 448px; margin: 0 auto; display: grid; gap: 8px; }
-  .status { display: flex; gap: 12px; align-items: flex-start; border-radius: var(--radius); padding: 16px; margin: 14px 16px 0; font-size: 14px; line-height: 1.45; font-weight: 600; }
-  .status .ic { font-size: 22px; line-height: 1; }
-  .status b { display: block; font-size: 15px; margin-bottom: 2px; }
-  .s-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
-  .s-approved { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
-  .s-rejected { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
-  .s-closed { background: #f1f2f8; color: var(--muted); border: 1px solid var(--line); }
+
+  .status { display: flex; gap: 12px; align-items: flex-start; border-radius: 20px; padding: 16px; margin: 12px 16px 0; font-size: 13.5px; line-height: 1.5; }
+  .status .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; flex-shrink: 0; background: #fff; }
+  .status b { display: block; font-size: 15px; font-weight: 700; margin-bottom: 1px; }
+  .s-pending { background: var(--amber-bg); color: var(--amber); }
+  .s-approved { background: var(--green-bg); color: var(--green); }
+  .s-rejected { background: var(--red-bg); color: var(--red); }
+  .s-closed { background: #EEF1F6; color: var(--muted); }
+
+  .drop { margin-top: 12px; border: 1.5px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; color: var(--muted2); font-size: 13px; }
   .preview { margin-top: 12px; display: none; }
-  .preview img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #f1f2f8; border: 1px solid var(--line); }
+  .preview img, .shot { width: 100%; max-height: 340px; object-fit: contain; border-radius: 14px; background: #F5F6F8; border: 1px solid var(--line); }
   .center { min-height: 80dvh; display: grid; place-items: center; text-align: center; padding: 24px; }
-  .center h2 { font-size: 18px; font-weight: 800; margin: 10px 0 6px; }
+  .center h2 { font-size: 18px; font-weight: 700; margin: 12px 0 6px; }
   .center p { color: var(--muted); font-size: 14px; }
-  .spin { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: r .8s linear infinite; }
-  .spin.dark { border-color: #dcdcf5; border-top-color: var(--primary); width: 34px; height: 34px; }
+  .spin { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: r .8s linear infinite; }
+  .spin.dark { border-color: #DCE5FF; border-top-color: var(--blue); width: 34px; height: 34px; }
   @keyframes r { to { transform: rotate(360deg); } }
-  .toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%) translateY(-120%); background: #14152b; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; transition: transform .25s; z-index: 50; max-width: 92vw; text-align: center; }
+  .toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%) translateY(-140%); background: var(--black); color: #fff; padding: 11px 16px;
+           border-radius: 14px; font-size: 13.5px; font-weight: 500; transition: transform .25s; z-index: 50; max-width: 92vw; text-align: center; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.err { background: var(--red); }
-  .shot { width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px; margin-top: 10px; background: rgba(0,0,0,.04); }
+  .foot { text-align: center; font-size: 11px; color: #A0A7B6; margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -132,11 +151,24 @@
     }
   }
 
+  // PiggyReward's gold coin (drawable/ic_pg_coin.xml).
+  const COIN = `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2A100"/></linearGradient></defs>
+    <circle cx="16" cy="17" r="14.5" fill="#C27A00"/><circle cx="16" cy="15.5" r="14.5" fill="url(#cg)"/>
+    <circle cx="16" cy="15.5" r="10.6" fill="#FFC93C" stroke="#E39A00" stroke-width="1.4"/>
+    <ellipse cx="16" cy="16" rx="6.2" ry="4.6" fill="#FFF0BF" stroke="#C98400"/><ellipse cx="13.6" cy="16" rx="1.2" ry="1.7" fill="#C98400"/><ellipse cx="18.4" cy="16" rx="1.2" ry="1.7" fill="#C98400"/></svg>`;
+
+  // "5000" -> "5,000 coins"; anything else is shown as typed.
+  function rewardText(label) {
+    const s = String(label || '').trim();
+    if (/^\d[\d,]*$/.test(s)) return `${Number(s.replace(/,/g, '')).toLocaleString('en-IN')} coins`;
+    return s;
+  }
+
   function statusCard() {
     const s = task.submission;
-    if (s && s.status === 'approved') return `<div class="status s-approved"><div class="ic">✅</div><div><b>Review approved</b>Your reward has been sent to your app. Keep the review posted.</div></div>`;
-    if (s && s.status === 'pending') return `<div class="status s-pending"><div class="ic">⏳</div><div><b>Screenshot in review</b>We will check your review on the Play Store. Your reward is added to your app once it is approved.</div></div>`;
-    if (s && s.status === 'rejected') return `<div class="status s-rejected"><div class="ic">❌</div><div><b>Not approved</b>${esc(s.rejectReason || 'We could not find your review.')}${task.closed ? '' : '<br>Post the review again and upload a new screenshot.'}</div></div>`;
+    if (s && s.status === 'approved') return `<div class="status s-approved"><div class="ic">✓</div><div><b>Review approved</b>Your coins have been added to your wallet. Keep the review posted.</div></div>`;
+    if (s && s.status === 'pending') return `<div class="status s-pending"><div class="ic">⏳</div><div><b>Screenshot in review</b>We will check your review on the Play Store. Coins are added once it is approved.</div></div>`;
+    if (s && s.status === 'rejected') return `<div class="status s-rejected"><div class="ic">✕</div><div><b>Not approved</b>${esc(s.rejectReason || 'We could not find your review.')}${task.closed ? '' : '<br>Post the review again and upload a new screenshot.'}</div></div>`;
     if (task.closed) return `<div class="status s-closed"><div class="ic">🔒</div><div><b>Not open right now</b>${esc(task.closed)}</div></div>`;
     return '';
   }
@@ -146,37 +178,41 @@
   function render() {
     const t = task.campaign;
     const open = canSubmit();
+    const reward = rewardText(t.rewardLabel);
     $('app').innerHTML = `
-      <div class="hero">${t.banner ? `<img class="banner" src="${esc(t.banner)}" alt="">` : ''}
-        <div class="brand"><span class="brand-dot">★</span>Offrix</div></div>
-      <div class="head">
-        ${t.logo ? `<img class="logo" src="${esc(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : '<div class="logo"></div>'}
-        <div style="min-width:0">
-          <h1>${esc(t.name)}</h1>
-          <p>${esc(t.description || 'Install the app and post a 5-star review')}</p>
-          ${t.rewardLabel ? `<span class="reward">🎁 ${esc(t.rewardLabel)}</span>` : ''}
+      <div class="top">Review task</div>
+      <div class="hero">
+        <div class="hero-row">
+          ${t.logo ? `<img class="logo" src="${esc(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : '<div class="logo"></div>'}
+          <div style="min-width:0">
+            <h1>${esc(t.name)}</h1>
+            <p>${esc(t.description || 'Install the app and post a 5-star review')}</p>
+            ${reward ? `<span class="chip">${COIN}${esc(reward)}</span>` : ''}
+          </div>
         </div>
       </div>
       ${statusCard()}
       ${open ? `
       <div class="card">
-        <h2>Your review</h2>
+        <h2><span class="ic">✎</span>Your review</h2>
         <div class="review"><div class="stars">★★★★★</div>${esc(t.reviewText || 'Write an honest 5-star review.')}</div>
         <p class="hint">Give 5 stars and paste this exact text. Do not change it.</p>
       </div>` : ''}
       <div class="card">
-        <h2>How to complete</h2>
+        <h2><span class="ic">☰</span>How to complete</h2>
         <ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       </div>
       ${open ? `
       <div class="card">
-        <h2>Upload screenshot</h2>
+        <h2><span class="ic">⇪</span>Upload screenshot</h2>
         <p class="terms">Open your review on the Play Store and take a screenshot that shows the review text and your name.</p>
+        <div class="drop" id="drop">Your screenshot will show here</div>
         <div class="preview" id="preview"><img id="preview-img" alt=""></div>
       </div>` : ''}
       ${task.submission && task.submission.screenshotUrl && !open ? `
-      <div class="card"><h2>Your screenshot</h2><img class="shot" src="${esc(task.submission.screenshotUrl)}" alt=""></div>` : ''}
-      ${t.terms ? `<div class="card"><h2>Terms</h2><p class="terms">${esc(t.terms)}</p></div>` : ''}
+      <div class="card"><h2><span class="ic">▣</span>Your screenshot</h2><img class="shot" src="${esc(task.submission.screenshotUrl)}" alt=""></div>` : ''}
+      ${t.terms ? `<div class="card"><h2><span class="ic">i</span>Terms</h2><p class="terms">${esc(t.terms)}</p></div>` : ''}
+      <p class="foot">Powered by Offrix</p>
       ${open ? `<div class="bar"><div class="bar-inner" id="actions"></div></div>` : ''}`;
     if (open) renderActions();
   }
@@ -192,18 +228,18 @@
     clearInterval(timer);
     const left = waitLeft();
     if (left === null) {
-      el.innerHTML = `<button class="btn btn-primary" id="go">📋 Copy review & open Play Store</button>`;
+      el.innerHTML = `<button class="btn btn-primary" id="go">Copy review & open Play Store</button>`;
       $('go').onclick = copyAndOpen;
       return;
     }
     if (file) {
-      el.innerHTML = `<button class="btn btn-green" id="send">Submit screenshot</button>
+      el.innerHTML = `<button class="btn btn-blue" id="send">Submit screenshot</button>
         <button class="btn btn-light" id="pick">Choose another screenshot</button>`;
       $('send').onclick = submit;
       $('pick').onclick = () => $('file').click();
       return;
     }
-    el.innerHTML = `<button class="btn btn-primary" id="pick" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Upload screenshot in ${left}s` : '📷 Upload screenshot'}</button>
+    el.innerHTML = `<button class="btn btn-primary" id="pick" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Upload screenshot in ${left}s` : 'Upload screenshot'}</button>
       <button class="btn btn-light" id="go">Copy review & open Play Store again</button>`;
     $('pick').onclick = () => $('file').click();
     $('go').onclick = copyAndOpen;
@@ -261,6 +297,7 @@
     try {
       file = await compress(f);
       $('preview').style.display = 'block';
+      if ($('drop')) $('drop').style.display = 'none';
       $('preview-img').src = file;
       renderActions();
     } catch (err) { toast(err.message, true); }
