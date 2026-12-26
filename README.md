@@ -5,7 +5,7 @@ mapp (`mystery-backend-api`: `app/offrix`, dashboard at https://mapp.meapps.xyz/
 
 Task link (copy it from mapp → Offrix Reviews → Campaigns):
 
-    https://<offrix domain>/?c=<campaignId>&pub=<publisher code>
+    https://www.offrix.in/?c=<campaignId>&pub=<publisher code>
 
 The app adds its user id: PiggyReward appends `&sub_aff_id=<uid>&aff_sub1=<taskId>&aff_sub2=9&googleaid=<gaid>`
 to every task link. The user copies the review, posts it on the Play Store and uploads a screenshot. OCR approves it
