@@ -81,6 +81,15 @@
            border-radius: 14px; font-size: 13.5px; font-weight: 500; transition: transform .25s; z-index: 50; max-width: 92vw; text-align: center; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.err { background: var(--red); }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(11,15,20,.55); z-index: 40; display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+  .sheet { background: #fff; width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); animation: up .25s ease-out; }
+  .sheet .big { width: 56px; height: 56px; border-radius: 50%; background: var(--red-bg); color: var(--red); display: grid; place-items: center; font-size: 26px; font-weight: 700; margin: 0 auto 12px; }
+  .sheet h3 { text-align: center; font-size: 18px; font-weight: 700; }
+  .sheet p { text-align: center; font-size: 13.5px; color: var(--muted); margin: 6px 0 14px; line-height: 1.5; }
+  .sheet .review { margin-bottom: 14px; }
+  .sheet .btn + .btn { margin-top: 8px; }
+  @keyframes up { from { transform: translateY(100%); } }
+  @keyframes fade { from { opacity: 0; } }
   .foot { text-align: center; font-size: 11px; color: #A0A7B6; margin-top: 18px; }
 </style>
 </head>
@@ -314,6 +323,7 @@
         body: JSON.stringify({ ...ctx, dataUrl: file }),
       });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 422) { mismatch(j.message); return; }
       if (!r.ok || j.status !== 200) throw new Error(j.message || 'Upload failed. Try again.');
       file = null;
       task.submission = j.data.submission;
@@ -325,6 +335,29 @@
       btn.disabled = false;
       btn.textContent = 'Submit screenshot';
     }
+  }
+
+  // OCR read the screenshot but the given review text is not in it: nothing was saved, the user can retry.
+  function mismatch(message) {
+    file = null;
+    if ($('preview')) $('preview').style.display = 'none';
+    if ($('drop')) $('drop').style.display = 'block';
+    renderActions();
+    const bg = document.createElement('div');
+    bg.className = 'sheet-bg';
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+        <div class="big">!</div>
+        <h3>Review text doesn't match</h3>
+        <p>We couldn't find this review in your screenshot. Post this exact text with 5 stars, then upload a new screenshot.</p>
+        <div class="review"><div class="stars">★★★★★</div>${esc(task.campaign.reviewText || '')}</div>
+        <button class="btn btn-primary" id="sheet-copy">Copy review & open Play Store</button>
+        <button class="btn btn-light" id="sheet-close">Upload another screenshot</button>
+      </div>`;
+    document.body.appendChild(bg);
+    const close = () => bg.remove();
+    bg.onclick = (e) => { if (e.target === bg) close(); };
+    $('sheet-close').onclick = () => { close(); $('file').click(); };
+    $('sheet-copy').onclick = () => { close(); copyAndOpen(); };
   }
 
   // Coming back from the Play Store: refresh the countdown.
