@@ -95,7 +95,7 @@
 </head>
 <body>
 <div class="wrap" id="app">
-  <div class="center"><div><div class="spin dark" style="margin:0 auto"></div><p style="margin-top:14px">Loading task…</p></div></div>
+  <div class="center"><div><div class="spin dark" style="margin:0 auto"></div><p style="margin-top:14px" id="loading-text">Loading task…</p></div></div>
 </div>
 <div class="toast" id="toast"></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -116,6 +116,7 @@
   const c = clean(q.get('c'));
   const pub = clean(q.get('pub')).toLowerCase();
   const key = `offrix:${c}:${pub}`;
+
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
   const ctx = {
@@ -124,7 +125,59 @@
     aff_sub1: clean(q.get('aff_sub1')) || saved.aff_sub1 || '',
     aff_sub2: clean(q.get('aff_sub2')) || saved.aff_sub2 || '',
     googleaid: clean(q.get('googleaid')) || clean(q.get('gaid')) || saved.googleaid || '',
+    lang: (clean(q.get('lang')) || saved.lang || '') === 'hi' ? 'hi' : 'en',
   };
+  // Hindi when the app opened the page with &lang=hi. The review text itself is never translated (OCR checks it).
+  const HI = {
+ "Loading task…": "टास्क लोड हो रहा है…",
+ "Link not complete": "लिंक अधूरा है",
+ "Open this task again from the app.": "यह टास्क ऐप से दोबारा खोलें।",
+ "Open from your app": "अपने ऐप से खोलें",
+ "Start this task from the app you use to earn rewards.": "यह टास्क उसी ऐप से शुरू करें जिससे आप रिवॉर्ड कमाते हैं।",
+ "Task not available": "टास्क उपलब्ध नहीं",
+ "Try again later.": "बाद में फिर कोशिश करें।",
+ "No connection": "इंटरनेट नहीं है",
+ "Check your internet and open the task again.": "इंटरनेट देखें और टास्क दोबारा खोलें।",
+ "Review approved": "रिव्यू अप्रूव हो गया",
+ "Your coins have been added to your wallet. Keep the review posted.": "आपके कॉइन वॉलेट में जुड़ गए। रिव्यू पोस्ट रहने दें।",
+ "Screenshot in review": "स्क्रीनशॉट जाँच में है",
+ "Not approved": "अप्रूव नहीं हुआ",
+ "We could not find your review.": "हमें आपका रिव्यू नहीं मिला।",
+ "Not open right now": "अभी बंद है",
+ "Review task": "रिव्यू टास्क",
+ "Install the app and post a 5-star review": "ऐप इंस्टॉल करें और 5-स्टार रिव्यू दें",
+ "Your review": "आपका रिव्यू",
+ "Write an honest 5-star review.": "एक सच्चा 5-स्टार रिव्यू लिखें।",
+ "Give 5 stars and paste this exact text. Do not change it.": "5 स्टार दें और यही टेक्स्ट बिल्कुल वैसा ही पेस्ट करें। इसे न बदलें।",
+ "How to complete": "कैसे पूरा करें",
+ "Upload screenshot": "स्क्रीनशॉट अपलोड करें",
+ "Open your review on the Play Store and take a screenshot that shows the review text and your name.": "Play Store पर अपना रिव्यू खोलें और ऐसा स्क्रीनशॉट लें जिसमें रिव्यू का टेक्स्ट और आपका नाम दिखे।",
+ "Your screenshot will show here": "आपका स्क्रीनशॉट यहाँ दिखेगा",
+ "Your screenshot": "आपका स्क्रीनशॉट",
+ "Terms": "शर्तें",
+ "Powered by Offrix": "Powered by Offrix",
+ "Copy review & open Play Store": "रिव्यू कॉपी करें और Play Store खोलें",
+ "Submit screenshot": "स्क्रीनशॉट भेजें",
+ "Choose another screenshot": "दूसरा स्क्रीनशॉट चुनें",
+ "Upload screenshot in {0}s": "{0} सेकंड में स्क्रीनशॉट अपलोड करें",
+ "Copy review & open Play Store again": "रिव्यू कॉपी करें और Play Store फिर खोलें",
+ "Review copied. Paste it on the Play Store.": "रिव्यू कॉपी हो गया। Play Store पर पेस्ट करें।",
+ "Copy the review text above, then post it.": "ऊपर दिया रिव्यू टेक्स्ट कॉपी करें, फिर पोस्ट करें।",
+ "That file is not an image.": "यह फ़ाइल इमेज नहीं है।",
+ "Choose an image (screenshot).": "इमेज (स्क्रीनशॉट) चुनें।",
+ "Upload failed. Try again.": "अपलोड नहीं हुआ। फिर कोशिश करें।",
+ "Approved! Your reward is on its way.": "अप्रूव हो गया! आपका रिवॉर्ड आ रहा है।",
+ "Screenshot submitted for review.": "स्क्रीनशॉट जाँच के लिए भेज दिया गया।",
+ "Checking your review…": "आपका रिव्यू जाँचा जा रहा है…",
+ "Review text doesn't match": "रिव्यू का टेक्स्ट मेल नहीं खाता",
+ "We couldn't find this review in your screenshot. Post this exact text with 5 stars, then upload a new screenshot.": "हमें आपके स्क्रीनशॉट में यह रिव्यू नहीं मिला। यही टेक्स्ट 5 स्टार के साथ पोस्ट करें, फिर नया स्क्रीनशॉट अपलोड करें।",
+ "Upload another screenshot": "दूसरा स्क्रीनशॉट अपलोड करें",
+ "Post the review again and upload a new screenshot.": "रिव्यू फिर से पोस्ट करें और नया स्क्रीनशॉट अपलोड करें।",
+ "{0} coins": "{0} कॉइन",
+ "We will check your review on the Play Store. Coins are added once it is approved.": "हम Play Store पर आपका रिव्यू जाँचेंगे। अप्रूव होते ही कॉइन जुड़ जाएँगे।"
+};
+  const T = (en, ...a) => (ctx.lang === 'hi' && HI[en] ? HI[en] : en).replace(/\{(\d+)\}/g, (m, i) => a[i]);
+  if (ctx.lang === 'hi') { document.documentElement.lang = 'hi'; const l = document.getElementById('loading-text'); if (l) l.textContent = T('Loading task…'); }
   const save = (extra) => { saved = { ...saved, ...ctx, ...extra }; try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} };
   if (ctx.uid) save({});
 
@@ -145,18 +198,18 @@
   }
 
   async function load() {
-    if (!c || !pub) return fail('Link not complete', 'Open this task again from the app.');
-    if (!ctx.uid) return fail('Open from your app', 'Start this task from the app you use to earn rewards.');
+    if (!c || !pub) return fail(T('Link not complete'), T('Open this task again from the app.'));
+    if (!ctx.uid) return fail(T('Open from your app'), T('Start this task from the app you use to earn rewards.'));
     try {
-      const qs = new URLSearchParams({ c, pub, uid: ctx.uid });
+      const qs = new URLSearchParams({ c, pub, uid: ctx.uid, lang: ctx.lang });
       const r = await fetch(`${API}/task?${qs}`);
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.status !== 200) return fail('Task not available', j.message || 'Try again later.');
+      if (!r.ok || j.status !== 200) return fail(T('Task not available'), j.message || T('Try again later.'));
       task = j.data;
       document.title = `${task.campaign.name} | Offrix`;
       render();
     } catch (e) {
-      fail('No connection', 'Check your internet and open the task again.');
+      fail(T('No connection'), T('Check your internet and open the task again.'));
     }
   }
 
@@ -169,16 +222,16 @@
   // "5000" -> "5,000 coins"; anything else is shown as typed.
   function rewardText(label) {
     const s = String(label || '').trim();
-    if (/^\d[\d,]*$/.test(s)) return `${Number(s.replace(/,/g, '')).toLocaleString('en-IN')} coins`;
+    if (/^\d[\d,]*$/.test(s)) return T('{0} coins', Number(s.replace(/,/g, '')).toLocaleString('en-IN'));
     return s;
   }
 
   function statusCard() {
     const s = task.submission;
-    if (s && s.status === 'approved') return `<div class="status s-approved"><div class="ic">✓</div><div><b>Review approved</b>Your coins have been added to your wallet. Keep the review posted.</div></div>`;
-    if (s && s.status === 'pending') return `<div class="status s-pending"><div class="ic">⏳</div><div><b>Screenshot in review</b>We will check your review on the Play Store. Coins are added once it is approved.</div></div>`;
-    if (s && s.status === 'rejected') return `<div class="status s-rejected"><div class="ic">✕</div><div><b>Not approved</b>${esc(s.rejectReason || 'We could not find your review.')}${task.closed ? '' : '<br>Post the review again and upload a new screenshot.'}</div></div>`;
-    if (task.closed) return `<div class="status s-closed"><div class="ic">🔒</div><div><b>Not open right now</b>${esc(task.closed)}</div></div>`;
+    if (s && s.status === 'approved') return `<div class="status s-approved"><div class="ic">✓</div><div><b>${T('Review approved')}</b>${T('Your coins have been added to your wallet. Keep the review posted.')}</div></div>`;
+    if (s && s.status === 'pending') return `<div class="status s-pending"><div class="ic">⏳</div><div><b>${T('Screenshot in review')}</b>${T('We will check your review on the Play Store. Coins are added once it is approved.')}</div></div>`;
+    if (s && s.status === 'rejected') return `<div class="status s-rejected"><div class="ic">✕</div><div><b>${T('Not approved')}</b>${esc(s.rejectReason || T('We could not find your review.'))}${task.closed ? '' : '<br>' + T('Post the review again and upload a new screenshot.')}</div></div>`;
+    if (task.closed) return `<div class="status s-closed"><div class="ic">🔒</div><div><b>${T('Not open right now')}</b>${esc(task.closed)}</div></div>`;
     return '';
   }
 
@@ -189,13 +242,13 @@
     const open = canSubmit();
     const reward = rewardText(t.rewardLabel);
     $('app').innerHTML = `
-      <div class="top">Review task</div>
+      <div class="top">${T('Review task')}</div>
       <div class="hero">
         <div class="hero-row">
           ${t.logo ? `<img class="logo" src="${esc(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : '<div class="logo"></div>'}
           <div style="min-width:0">
             <h1>${esc(t.name)}</h1>
-            <p>${esc(t.description || 'Install the app and post a 5-star review')}</p>
+            <p>${esc(t.description || T('Install the app and post a 5-star review'))}</p>
             ${reward ? `<span class="chip">${COIN}${esc(reward)}</span>` : ''}
           </div>
         </div>
@@ -203,24 +256,24 @@
       ${statusCard()}
       ${open ? `
       <div class="card">
-        <h2><span class="ic">✎</span>Your review</h2>
-        <div class="review"><div class="stars">★★★★★</div>${esc(t.reviewText || 'Write an honest 5-star review.')}</div>
-        <p class="hint">Give 5 stars and paste this exact text. Do not change it.</p>
+        <h2><span class="ic">✎</span>${T('Your review')}</h2>
+        <div class="review"><div class="stars">★★★★★</div>${esc(t.reviewText || T('Write an honest 5-star review.'))}</div>
+        <p class="hint">${T('Give 5 stars and paste this exact text. Do not change it.')}</p>
       </div>` : ''}
       <div class="card">
-        <h2><span class="ic">☰</span>How to complete</h2>
+        <h2><span class="ic">☰</span>${T('How to complete')}</h2>
         <ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       </div>
       ${open ? `
       <div class="card">
-        <h2><span class="ic">⇪</span>Upload screenshot</h2>
-        <p class="terms">Open your review on the Play Store and take a screenshot that shows the review text and your name.</p>
-        <div class="drop" id="drop">Your screenshot will show here</div>
+        <h2><span class="ic">⇪</span>${T('Upload screenshot')}</h2>
+        <p class="terms">${T('Open your review on the Play Store and take a screenshot that shows the review text and your name.')}</p>
+        <div class="drop" id="drop">${T('Your screenshot will show here')}</div>
         <div class="preview" id="preview"><img id="preview-img" alt=""></div>
       </div>` : ''}
       ${task.submission && task.submission.screenshotUrl && !open ? `
-      <div class="card"><h2><span class="ic">▣</span>Your screenshot</h2><img class="shot" src="${esc(task.submission.screenshotUrl)}" alt=""></div>` : ''}
-      ${t.terms ? `<div class="card"><h2><span class="ic">i</span>Terms</h2><p class="terms">${esc(t.terms)}</p></div>` : ''}
+      <div class="card"><h2><span class="ic">▣</span>${T('Your screenshot')}</h2><img class="shot" src="${esc(task.submission.screenshotUrl)}" alt=""></div>` : ''}
+      ${t.terms ? `<div class="card"><h2><span class="ic">i</span>${T('Terms')}</h2><p class="terms">${esc(t.terms)}</p></div>` : ''}
       <p class="foot">Powered by Offrix</p>
       ${open ? `<div class="bar"><div class="bar-inner" id="actions"></div></div>` : ''}`;
     if (open) renderActions();
@@ -237,22 +290,22 @@
     clearInterval(timer);
     const left = waitLeft();
     if (left === null) {
-      el.innerHTML = `<button class="btn btn-primary" id="go">Copy review & open Play Store</button>`;
+      el.innerHTML = `<button class="btn btn-primary" id="go">${T('Copy review & open Play Store')}</button>`;
       $('go').onclick = copyAndOpen;
       return;
     }
     if (file) {
-      el.innerHTML = `<button class="btn btn-blue" id="send">Submit screenshot</button>
-        <button class="btn btn-light" id="pick">Choose another screenshot</button>`;
+      el.innerHTML = `<button class="btn btn-blue" id="send">${T('Submit screenshot')}</button>
+        <button class="btn btn-light" id="pick">${T('Choose another screenshot')}</button>`;
       $('send').onclick = submit;
       $('pick').onclick = () => $('file').click();
       return;
     }
-    el.innerHTML = `<button class="btn btn-primary" id="pick" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Upload screenshot in ${left}s` : 'Upload screenshot'}</button>
-      <button class="btn btn-light" id="go">Copy review & open Play Store again</button>`;
+    el.innerHTML = `<button class="btn btn-primary" id="pick" ${left > 0 ? 'disabled' : ''}>${left > 0 ? T('Upload screenshot in {0}s', left) : T('Upload screenshot')}</button>
+      <button class="btn btn-light" id="go">${T('Copy review & open Play Store again')}</button>`;
     $('pick').onclick = () => $('file').click();
     $('go').onclick = copyAndOpen;
-    if (left > 0) timer = setInterval(() => { if (!waitLeft()) renderActions(); else { const b = $('pick'); if (b) b.textContent = `Upload screenshot in ${waitLeft()}s`; } }, 1000);
+    if (left > 0) timer = setInterval(() => { if (!waitLeft()) renderActions(); else { const b = $('pick'); if (b) b.textContent = T('Upload screenshot in {0}s', waitLeft()); } }, 1000);
   }
 
   async function copy(text) {
@@ -269,7 +322,7 @@
   async function copyAndOpen() {
     const t = task.campaign;
     const ok = t.reviewText ? await copy(t.reviewText) : true;
-    toast(ok ? 'Review copied. Paste it on the Play Store.' : 'Copy the review text above, then post it.', !ok);
+    toast(ok ? T('Review copied. Paste it on the Play Store.') : T('Copy the review text above, then post it.'), !ok);
     if (!saved.copiedAt) save({ copiedAt: Date.now() });
     renderActions();
     if (t.playUrl) setTimeout(() => { window.location.href = t.playUrl; }, 600);
@@ -293,7 +346,7 @@
         while (data.length * 0.75 > 1.8 * 1024 * 1024 && quality > 0.4) { quality -= 0.15; data = cv.toDataURL('image/jpeg', quality); }
         resolve(data);
       };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file is not an image.')); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(T('That file is not an image.'))); };
       img.src = url;
     });
   }
@@ -302,7 +355,7 @@
     const f = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!f) return;
-    if (!/^image\//.test(f.type)) return toast('Choose an image (screenshot).', true);
+    if (!/^image\//.test(f.type)) return toast(T('Choose an image (screenshot).'), true);
     try {
       file = await compress(f);
       $('preview').style.display = 'block';
@@ -315,7 +368,7 @@
   async function submit() {
     const btn = $('send');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spin"></span> Checking your review…';
+    btn.innerHTML = '<span class="spin"></span> ' + T('Checking your review…');
     try {
       const r = await fetch(`${API}/submit`, {
         method: 'POST',
@@ -324,16 +377,16 @@
       });
       const j = await r.json().catch(() => ({}));
       if (r.status === 422) { mismatch(j.message); return; }
-      if (!r.ok || j.status !== 200) throw new Error(j.message || 'Upload failed. Try again.');
+      if (!r.ok || j.status !== 200) throw new Error(j.message || T('Upload failed. Try again.'));
       file = null;
       task.submission = j.data.submission;
-      toast(j.data.autoApproved ? 'Approved! Your reward is on its way.' : 'Screenshot submitted for review.');
+      toast(j.data.autoApproved ? T('Approved! Your reward is on its way.') : T('Screenshot submitted for review.'));
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       toast(err.message, true);
       btn.disabled = false;
-      btn.textContent = 'Submit screenshot';
+      btn.textContent = T('Submit screenshot');
     }
   }
 
@@ -347,11 +400,11 @@
     bg.className = 'sheet-bg';
     bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
         <div class="big">!</div>
-        <h3>Review text doesn't match</h3>
-        <p>We couldn't find this review in your screenshot. Post this exact text with 5 stars, then upload a new screenshot.</p>
+        <h3>${T("Review text doesn't match")}</h3>
+        <p>${T("We couldn't find this review in your screenshot. Post this exact text with 5 stars, then upload a new screenshot.")}</p>
         <div class="review"><div class="stars">★★★★★</div>${esc(task.campaign.reviewText || '')}</div>
-        <button class="btn btn-primary" id="sheet-copy">Copy review & open Play Store</button>
-        <button class="btn btn-light" id="sheet-close">Upload another screenshot</button>
+        <button class="btn btn-primary" id="sheet-copy">${T('Copy review & open Play Store')}</button>
+        <button class="btn btn-light" id="sheet-close">${T('Upload another screenshot')}</button>
       </div>`;
     document.body.appendChild(bg);
     const close = () => bg.remove();
